@@ -245,7 +245,7 @@ symbol path[pathLength] { stroke-dasharray: 1; } /* only moving strokes get a da
 .form .consent input { appearance: none; flex: 0 0 20px; width: 20px; height: 20px; min-height: 0; padding: 0; margin: 0; border: 1.5px solid var(--dark); box-shadow: none; border-radius: 4px; background: transparent center / 20px no-repeat; cursor: pointer; transition: background-color .12s ease; }
 .form .consent input:checked { background-color: var(--dark); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5 8.5 14 15 6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .form .consent input:focus-visible { outline: 2px solid var(--dark); outline-offset: 3px; }
-.consent a { text-underline-offset: 3px; }
+.consent a, .consent u { text-underline-offset: 3px; }
 .form .btn { border: 0; cursor: pointer; align-self: flex-start; justify-self: start; margin-top: 8px; }
 .contact .btn--dark, .form .btn { background: var(--dark); color: var(--white); }
 .contact .btn--dark .arrow, .form .btn .arrow { color: var(--coral); }
