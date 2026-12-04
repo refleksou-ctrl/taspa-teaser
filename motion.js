@@ -29,20 +29,20 @@
   document.querySelectorAll('.band, .signset').forEach(el => loops.observe(el));
 })();
 
-// Image band gallery: with more than one <img> in .photo, a click anywhere on it shows the next one.
-// Controls show even with one image (client's choice).
+// Image band gallery: previous / next buttons, always shown; a click on the photo itself = next.
 document.querySelectorAll('.photo').forEach(fig => {
   const imgs = [...fig.querySelectorAll('img')];
   if (!imgs.length) return;
   let i = 0;
   fig.dataset.gallery = '';
   imgs[0].classList.add('is-on');
-  fig.insertAdjacentHTML('beforeend', `<div class="photo__nav"><span aria-live="polite">1 / ${imgs.length}</span><button type="button" aria-label="Järgmine pilt"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button></div>`);
-  const count = fig.querySelector('.photo__nav span');
-  fig.addEventListener('click', () => {
+  const arrow = '<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>';
+  fig.insertAdjacentHTML('beforeend', `<div class="photo__nav"><button type="button" class="photo__prev" aria-label="Eelmine pilt">${arrow}</button><button type="button" aria-label="Järgmine pilt">${arrow}</button></div>`);
+  const show = step => {
     imgs[i].classList.remove('is-on');
-    i = (i + 1) % imgs.length;
+    i = (i + step + imgs.length) % imgs.length;
     imgs[i].classList.add('is-on');
-    count.textContent = `${i + 1} / ${imgs.length}`;
-  });
+  };
+  fig.querySelector('.photo__prev').addEventListener('click', e => { e.stopPropagation(); show(-1); });
+  fig.addEventListener('click', () => show(1));
 });

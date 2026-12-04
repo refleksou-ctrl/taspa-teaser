@@ -167,14 +167,15 @@ symbol path[pathLength] { stroke-dasharray: 1; } /* only moving strokes get a da
 /* PHOTO BAND (Figma: 300px tall on mobile, 1440×586 on desktop, image anchored to its bottom) */
 .photo { margin: 0; position: relative; display: grid; }
 .photo img { grid-area: 1 / 1; display: block; width: 100%; height: clamp(300px, 40.7vw, 586px); object-fit: cover; object-position: 50% 100%; }
-/* Gallery: click anywhere on the image for the next one; counter + next button always shown (motion.js) */
+/* Gallery: previous / next buttons always shown; a click on the photo = next (motion.js) */
 .photo[data-gallery] { cursor: pointer; }
 .photo[data-gallery] img { transition: opacity .4s ease; }
 .photo[data-gallery] img:not(.is-on) { opacity: 0; }
-.photo__nav { position: absolute; right: var(--margin); bottom: var(--margin); display: flex; align-items: center; gap: 16px; padding: 8px 8px 8px 20px; border-radius: 999px; background: var(--dark); color: var(--white); font-weight: 600; font-variant-numeric: tabular-nums; }
+.photo__nav { position: absolute; right: var(--margin); bottom: var(--margin); display: flex; gap: 8px; }
 .photo__nav button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--white); color: var(--dark); display: grid; place-items: center; cursor: pointer; transition: transform 160ms ease-out; }
 .photo__nav button:active { transform: scale(.94); }
 .photo__nav .arrow { width: 24px; height: 24px; color: var(--dark); }
+.photo__prev .arrow { transform: scaleX(-1); }
 .photo__nav button:focus-visible { outline: 3px solid var(--sage); outline-offset: 2px; }
 
 /* LOCATION (review versions /a/ and /b/). Map = OSM SVG; marker and chips are HTML on top,
