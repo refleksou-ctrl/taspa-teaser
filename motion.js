@@ -30,10 +30,10 @@
 })();
 
 // Image band gallery: with more than one <img> in .photo, a click anywhere on it shows the next one.
-// One image (launch) = plain photo, no controls.
+// Controls show even with one image (client's choice).
 document.querySelectorAll('.photo').forEach(fig => {
   const imgs = [...fig.querySelectorAll('img')];
-  if (imgs.length < 2) return;
+  if (!imgs.length) return;
   let i = 0;
   fig.dataset.gallery = '';
   imgs[0].classList.add('is-on');
