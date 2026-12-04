@@ -28,3 +28,21 @@
   });
   document.querySelectorAll('.band, .signset').forEach(el => loops.observe(el));
 })();
+
+// Image band gallery: with more than one <img> in .photo, a click anywhere on it shows the next one.
+// One image (launch) = plain photo, no controls.
+document.querySelectorAll('.photo').forEach(fig => {
+  const imgs = [...fig.querySelectorAll('img')];
+  if (imgs.length < 2) return;
+  let i = 0;
+  fig.dataset.gallery = '';
+  imgs[0].classList.add('is-on');
+  fig.insertAdjacentHTML('beforeend', `<div class="photo__nav"><span aria-live="polite">1 / ${imgs.length}</span><button type="button" aria-label="Järgmine pilt"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button></div>`);
+  const count = fig.querySelector('.photo__nav span');
+  fig.addEventListener('click', () => {
+    imgs[i].classList.remove('is-on');
+    i = (i + 1) % imgs.length;
+    imgs[i].classList.add('is-on');
+    count.textContent = `${i + 1} / ${imgs.length}`;
+  });
+});
